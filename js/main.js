@@ -179,7 +179,7 @@ const dlg = $('#buyuk');
 $('#kareler').onclick = e => { const b = e.target.closest('button'); if (!b) return; const r = b.querySelector('img'), i = dlg.querySelector('img'); i.src = r.src; i.alt = r.alt; dlg.querySelector('p').textContent = b.querySelector('span').textContent; dlg.showModal(); };
 $('#buyuk-kapat').onclick = () => dlg.close();
 dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
-$('#harita-ac').onclick = () => { const f = document.createElement('iframe'); f.title = 'Başpınar Anaokulu Ovacık Şubesi haritada'; f.src = 'https://www.google.com/maps?q=40.0085648,32.828266&z=16&hl=tr&output=embed'; $('#harita').replaceChildren(f); };
+$('#harita-ac').onclick = () => { const f = document.createElement('iframe'); f.title = 'Başpınar Anaokulu Ovacık Şubesi haritada'; f.src = 'https://www.google.com/maps?q=' + encodeURIComponent('Özel Başpınar Anaokulu Ovacık Şubesi, Keçiören') + '&z=16&hl=tr&output=embed'; $('#harita').replaceChildren(f); };
 if (okulGunu(bugun)) { const s = +parca.hour; $('#durum').textContent = s >= 8 && s < 18 ? 'Okul şu an açık.' : 'Okul şu an kapalı.'; } else $('#durum').textContent = 'Okul bugün kapalı.';
 const gorunen = new Set(), goz = new IntersectionObserver(l => { l.forEach(x => x.isIntersecting ? gorunen.add(x.target) : gorunen.delete(x.target)); $('#mobil').classList.toggle('acik', !gorunen.size); });
 [$('.acilis'), $('.kayit')].forEach(x => goz.observe(x));

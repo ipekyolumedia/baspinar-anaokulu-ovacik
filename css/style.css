@@ -168,7 +168,7 @@ dialog .btn{margin-left:auto;display:flex}
 .iletisim{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);padding:clamp(48px,6vw,88px) var(--kenar);background:var(--gok)}
 address{font-style:normal;font-size:1.2rem;margin:1.1rem 0}
 .durum{margin-top:.8rem;font-weight:400;color:var(--mavi-koyu)}
-.ilet-liste{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}.ilet-liste .btn{width:100%;padding-inline:.8em}
+.ilet-liste{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}.ilet-liste .btn{width:100%;padding-inline:.6em;white-space:nowrap}
 .harita{min-height:400px;border-radius:var(--r);overflow:hidden;background:#fff}
 .harita iframe,.harita button{width:100%;height:100%;min-height:400px;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:none}
 .harita svg{width:42px;height:42px;color:var(--fusya)}.harita button:hover b{text-decoration:underline}
@@ -202,7 +202,7 @@ address{font-style:normal;font-size:1.2rem;margin:1.1rem 0}
 }
 @media(max-width:600px){
  .kartlar{grid-template-columns:1fr;gap:10px}.kartlar summary{min-height:66px;padding:14px 20px}
- .oklar{display:none}
+ .oklar{display:none}.ilet-liste{gap:8px}.ilet-liste .btn{font-size:.97rem;gap:.4em}
  .form{padding:22px 18px}.kayit,.rehber,.iletisim{padding-inline:14px}
  .kayit-giris,.rehber-sol,.ilet-bilgi{padding-inline:6px}
  .gunler{grid-template-columns:repeat(3,1fr)}
