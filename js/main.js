@@ -179,7 +179,7 @@ const dlg = $('#buyuk');
 $('#kareler').onclick = e => { const b = e.target.closest('button'); if (!b) return; const r = b.querySelector('img'), i = dlg.querySelector('img'); i.src = r.src; i.alt = r.alt; dlg.querySelector('p').textContent = b.querySelector('span').textContent; dlg.showModal(); };
 $('#buyuk-kapat').onclick = () => dlg.close();
 dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
-$('#harita-ac').onclick = () => { const f = document.createElement('iframe'); f.title = 'Başpınar Anaokulu Ovacık Şubesi haritada'; f.src = 'https://www.google.com/maps?q=' + encodeURIComponent('Özel Başpınar Anaokulu Ovacık Şubesi, Keçiören') + '&z=16&hl=tr&output=embed'; $('#harita').replaceChildren(f); };
+$('#harita-ac').onclick = () => { const f = document.createElement('iframe'); f.title = 'Başpınar Anaokulu Ovacık Şubesi haritada'; f.src = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3000!2d32.828266!3d40.0085648!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14d34d6d606335f9%3A0xb5ae449403f69f05!2zw5Z6ZWwgQmHFn3DEsW5hciBBbmFva3VsdSBPdmFjxLFrIMWedWJlc2k!5e0!3m2!1str!2str'; $('#harita').replaceChildren(f); };
 if (okulGunu(bugun)) { const s = +parca.hour; $('#durum').textContent = s >= 8 && s < 18 ? 'Okul şu an açık.' : 'Okul şu an kapalı.'; } else $('#durum').textContent = 'Okul bugün kapalı.';
 const gorunen = new Set(), goz = new IntersectionObserver(l => { l.forEach(x => x.isIntersecting ? gorunen.add(x.target) : gorunen.delete(x.target)); $('#mobil').classList.toggle('acik', !gorunen.size); });
 [$('.acilis'), $('.kayit')].forEach(x => goz.observe(x));
